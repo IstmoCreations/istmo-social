@@ -4,22 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Mundi Social — sign-in check</title>
-<style>body{font:18px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem}b{font-family:ui-monospace,monospace}</style>
+<meta name="referrer" content="no-referrer">
+<title>Mundi Social — signing in</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem}</style>
 </head>
 <body>
-<h1>Sign-in check</h1>
-<p>This page is a temporary test. It shows only whether Meta sent a sign-in code back. It never shows the code itself.</p>
-<p id="out">Reading…</p>
-<script>
-  const q = new URLSearchParams(location.search);
-  const state = (q.get("state") || "").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 40);
-  const error = (q.get("error") || "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 40);
-  document.getElementById("out").textContent =
-    "code: " + (q.has("code") ? "present" : "absent") +
-    " | state: " + (state || "(none)") +
-    " | error: " + (error || "(none)");
+<h1>Mundi Social</h1>
+<p id="out">Returning you to the app…</p>
+<script type="module">
+  import { relayTarget } from "./connect.js";
+  const target = relayTarget(location.search);
   history.replaceState(null, "", location.pathname);
+  if ("url" in target) location.replace(target.url);
+  else document.getElementById("out").textContent = target.error;
 </script>
 </body>
 </html>
